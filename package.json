@@ -1,0 +1,11 @@
+{
+  "name": "xox-game",
+  "version": "1.0.0",
+  "description": "A premium Tic-Tac-Toe game",
+  "scripts": {
+    "start": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}
