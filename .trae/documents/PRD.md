@@ -1,7 +1,7 @@
 ## 1. Product Overview
-A high-quality, visually striking Tic-Tac-Toe (XOX) game branded as **SYED'S**. The game now supports **Online Multiplayer**, allowing friends to play together from different locations. It features a creative tournament-style 3-round structure with real-time synchronization.
+A high-quality, visually striking Tic-Tac-Toe (XOX) game branded as **MAHABOOB**. The game now supports **Online Multiplayer**, allowing friends to play together from different locations. It features a creative tournament-style 3-round structure with real-time synchronization.
 
-- **Brand**: SYED'S
+- **Brand**: MAHABOOB
 - **Tournament Mode**: Best of 3 rounds.
 - **Multiplayer Mode**: Online real-time play with friends.
 - **Purpose**: Provide a premium, connected gaming experience.
@@ -9,7 +9,7 @@ A high-quality, visually striking Tic-Tac-Toe (XOX) game branded as **SYED'S**. 
 ## 2. Core Features
 
 ### 2.1 Feature Module
-1. **Branded Landing Page**: Animated "SYED'S" branding with "Local Play" and "Online Play" options.
+1. **Branded Landing Page**: Animated "SUHEAL" branding with "Local Play" and "Online Play" options.
 2. **Room Management**: Create a private game room or join an existing one via a Room ID.
 3. **Real-time Multiplayer**: Synchronized game state (moves, turns, scores) using Supabase Realtime.
 4. **Tournament Logic**: 3-round structure with an overall champion declared.
@@ -46,6 +46,6 @@ graph TD
 
 ## 4. User Interface Design
 ### 4.1 Design Style
-- **Branding**: "SYED'S" as the premium identity.
+- **Branding**: "MAHABOOB" as the premium identity.
 - **Multiplayer UI**: New creative screens for Room ID sharing and joining.
 - **Visual Feedback**: Real-time "Opponent is thinking..." status.

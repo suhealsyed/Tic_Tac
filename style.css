@@ -28,6 +28,36 @@ body {
     overflow: hidden;
 }
 
+/* Sound Toggle Button */
+.sound-toggle {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 1001;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.sound-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.sound-toggle svg {
+    transition: transform 0.3s ease;
+}
+
 /* Background Effects */
 .background-mesh {
     position: fixed;
@@ -120,7 +150,7 @@ body {
 }
 
 .brand-title {
-    font-size: 5.5rem;
+    font-size: clamp(3rem, 15vw, 6rem); /* Responsive font size */
     font-weight: 900;
     letter-spacing: 0.2em;
     margin-bottom: 1rem;
@@ -129,6 +159,34 @@ body {
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));
     text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    animation: titleFloat 4s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.brand-title::after {
+    content: 'SUHEAL';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 45%, rgba(255,255,255,0.8) 50%, transparent 55%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s infinite;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0% { background-position: -100% -100%; }
+    100% { background-position: 100% 100%; }
 }
 
 .game-logo-text {
@@ -421,8 +479,8 @@ body {
 
 .board {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
     width: 100%;
     aspect-ratio: 1/1;
     margin-bottom: 1.5rem;
@@ -431,11 +489,11 @@ body {
 .cell {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--glass-border);
-    border-radius: 14px;
+    border-radius: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -540,7 +598,14 @@ body {
 
 /* Responsive */
 @media (max-width: 480px) {
-    .brand-title { font-size: 3rem; }
+    .brand-title { 
+        letter-spacing: 0.1em;
+        margin-bottom: 0.5rem;
+    }
     .landing-content { padding: 2rem 1.5rem; }
-    .game-container { padding: 1.5rem; }
+    .game-container { padding: 1.25rem; }
+    .round-tracker { position: static; margin-bottom: 1rem; }
+    .header-top { flex-direction: column; gap: 0.5rem; }
+    .score-board { gap: 0.75rem; }
+    .cell { font-size: 2rem; border-radius: 12px; }
 }
